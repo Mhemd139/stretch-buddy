@@ -12,10 +12,10 @@ Only the latest release gets security fixes.
 
 ## Verifying a download
 
-Installers are built only by GitHub Actions from a tagged commit. Each release lists the installer's SHA-256 and has a build attestation. To check one:
+Installers are built only by GitHub Actions from a tagged commit. Each release lists the installer's SHA-256. To check yours, run this in PowerShell and compare:
 
 ```
-gh attestation verify Stretch-Buddy-<version>-setup.exe -R Mhemd139/stretch-buddy
+Get-FileHash Stretch-Buddy-<version>-setup.exe -Algorithm SHA256
 ```
 
-If that fails, don't run the file.
+If it doesn't match, don't run the file.
