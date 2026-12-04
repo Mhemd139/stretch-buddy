@@ -93,7 +93,7 @@ const EXERCISES = [
   { id: 'back', name: 'Back arch', pose: 'back-arch', reps: '10 slow reps', secs: 40,
     line: 'Hands behind your head. Arch back over the chair, and breathe.' },
   { id: 'walk', name: 'Walk around', pose: 'walk', reps: 'Away from the screen', secs: 120,
-    line: 'Stand up, walk around, refill your water. I'll wait here.' },
+    line: 'Stand up, walk around, refill your water. I’ll wait here.' },
 ];
 
 const $ = (id) => document.getElementById(id);
@@ -194,7 +194,7 @@ function finish(exercise) {
   localStorage.setItem(todayKey(), String(doneToday() + 1));
   render({
     pose: 'done', title: exercise.name,
-    line: 'Nice. You're standing taller already.',
+    line: 'Nice. You’re standing taller already.',
     detail: `That's ${doneToday()} today.`, chip: '',
   });
   timer = setTimeout(() => closeFor(REMIND_EVERY_MIN).catch(fail), CELEBRATE_MS);
@@ -209,8 +209,8 @@ function snooze() {
 function welcome() {
   play('done');
   pop({
-    pose: 'wave', title: 'Hi, I'm your Stretch Buddy',
-    line: 'Every 20 minutes, I'll pop up for a quick stretch.',
+    pose: 'wave', title: 'Hi, I’m your Stretch Buddy',
+    line: 'Every 20 minutes, I’ll pop up for a quick stretch.',
     detail: 'Click me in the tray for settings.',
     buttons: [['Got it', () => { localStorage.setItem('welcomed', '1'); return closeFor(REMIND_EVERY_MIN); }]],
   });
@@ -232,7 +232,7 @@ function warn(event) {
 }
 
 function preview() {
-  pop({ pose: 'wave', title: 'I'll pop up here', line: 'Right here, where you'll see me.', chip: '' });
+  pop({ pose: 'wave', title: 'I’ll pop up here', line: 'Right here, where you’ll see me.', chip: '' });
   timer = setTimeout(() => invoke('hide').catch(fail), PREVIEW_MS);
 }
 

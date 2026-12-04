@@ -23,4 +23,5 @@ jobs:
         with:
           toolchain: stable
       - run: npm ci
+      - run: node scripts/check-html.mjs
       - run: cargo build --locked --manifest-path src-tauri/Cargo.toml

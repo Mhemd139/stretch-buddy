@@ -15,7 +15,7 @@ Only the latest release gets security fixes.
 Installers are built only by GitHub Actions from a tagged commit. Each release lists the installer's SHA-256. To check yours, run this in PowerShell and compare:
 
 ```
-Get-FileHash Stretch-Buddy-<version>-setup.exe -Algorithm SHA256
+Get-FileHash Stretch-Buddy-setup.exe -Algorithm SHA256
 ```
 
 If it doesn't match, don't run the file.

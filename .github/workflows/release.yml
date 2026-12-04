@@ -30,7 +30,7 @@ jobs:
         shell: pwsh
         run: |
           $built = Get-ChildItem src-tauri/target/release/bundle/nsis/*-setup.exe | Select-Object -First 1
-          $name = "Stretch-Buddy-$env:GITHUB_REF_NAME-setup.exe"
+          $name = "Stretch-Buddy-setup.exe"
           Copy-Item $built.FullName $name
           $hash = (Get-FileHash $name -Algorithm SHA256).Hash.ToLower()
           "$hash  $name" | Out-File SHA256SUMS.txt -Encoding ascii
