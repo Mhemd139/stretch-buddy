@@ -1,0 +1,13 @@
+{
+  "identifier": "settings",
+  "windows": ["settings"],
+  "permissions": [
+    "allow-status",
+    "allow-set-stretch",
+    "allow-set-position",
+    "allow-set-startup",
+    "allow-connect-calendar",
+    "allow-disconnect-calendar",
+    "allow-stretch-now"
+  ]
+}

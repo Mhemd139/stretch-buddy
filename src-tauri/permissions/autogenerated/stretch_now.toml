@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-stretch-now"
+description = "Enables the stretch_now command without any pre-configured scope."
+commands.allow = ["stretch_now"]
+
+[[permission]]
+identifier = "deny-stretch-now"
+description = "Denies the stretch_now command without any pre-configured scope."
+commands.deny = ["stretch_now"]

@@ -1,0 +1,12 @@
+{
+  "identifier": "card",
+  "windows": ["main"],
+  "permissions": [
+    "core:event:allow-listen",
+    "core:event:allow-unlisten",
+    "allow-show",
+    "allow-hide",
+    "allow-schedule",
+    "allow-open-in-calendar"
+  ]
+}

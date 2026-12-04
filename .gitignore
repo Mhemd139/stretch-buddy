@@ -1,0 +1,8 @@
+node_modules/
+src-tauri/target/
+src-tauri/gen/
+*.exe
+.env*
+STATE.md
+SECURITY-REPORT*.md
+audit/

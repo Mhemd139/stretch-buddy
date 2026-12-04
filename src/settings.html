@@ -1,0 +1,200 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stretch Buddy</title>
+<link rel="stylesheet" href="theme.css">
+<style>
+  html, body { height: 100%; background: var(--surface); overflow: hidden; }
+  body { display: flex; flex-direction: column; }
+  header { display: flex; align-items: center; gap: 16px; padding: 24px 24px 16px; }
+  .frame {
+    width: 96px; height: 112px; flex: none; border-radius: 24px; background: var(--tertiary-container);
+    display: flex; align-items: flex-end; justify-content: center; overflow: hidden;
+  }
+  .frame img { height: 108px; display: block; }
+  h1 { margin: 0 0 4px; font: 500 28px/36px Roboto, 'Segoe UI', sans-serif; }
+  #status { margin: 0; color: var(--on-surface-variant); }
+  .list { margin: 8px 16px 0; background: var(--surface-low); border-radius: 16px; }
+  .item[hidden] { display: none; }
+  .item { display: flex; align-items: center; gap: 16px; min-height: 72px; padding: 8px 12px 8px 16px; box-sizing: border-box; }
+  .item > .icon { color: var(--on-surface-variant); }
+  .label { flex: 1; min-width: 0; display: flex; flex-direction: column; font-size: 16px; line-height: 24px; }
+  .sub { font-size: 14px; line-height: 20px; color: var(--on-surface-variant); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  hr { margin: 0 0 0 56px; border: 0; height: 1px; background: var(--outline-variant); }
+  .switch { width: 52px; height: 48px; padding: 0; background: transparent; border-radius: 16px; display: flex; align-items: center; }
+  .switch i {
+    width: 52px; height: 32px; box-sizing: border-box; border-radius: 16px; padding: 0 6px;
+    background: var(--surface-highest); border: 2px solid var(--outline); display: flex; align-items: center;
+  }
+  .switch i::after { content: ''; width: 16px; height: 16px; border-radius: 8px; background: var(--outline); }
+  .switch[aria-checked="true"] i { background: var(--primary); border-color: var(--primary); justify-content: flex-end; padding: 0 2px; }
+  .switch[aria-checked="true"] i::after { width: 24px; height: 24px; border-radius: 12px; background: var(--on-primary); }
+  footer { margin-top: auto; padding: 16px 24px 24px; display: flex; flex-direction: column; gap: 12px; }
+  footer p { margin: 0; text-align: center; font-size: 12px; line-height: 16px; color: var(--on-surface-variant); }
+  #error { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 14px; line-height: 20px; }
+  #error .icon { font-size: 18px; }
+  #error:empty { display: none; }
+  .screen {
+    position: relative; width: 136px; height: 104px; flex: none; box-sizing: border-box; padding: 6px 6px 14px;
+    border: 2px solid var(--outline); border-radius: 10px; background: var(--surface-highest);
+    display: grid; grid-template-columns: 44px 44px; grid-template-rows: repeat(3, 24px);
+    justify-content: space-between; align-content: space-between;
+  }
+  .screen::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 8px;
+    background: var(--outline-variant); border-radius: 0 0 8px 8px;
+  }
+  .screen button {
+    width: 44px; height: 24px; padding: 0 0 0 4px; border-radius: 6px; display: flex; align-items: center;
+    background: transparent; border: 1.5px dashed var(--outline);
+  }
+  .screen button:hover { background: var(--primary-container); }
+  .screen button[aria-checked="true"] { background: var(--primary); border: 0; }
+  .screen button[aria-checked="true"]::before {
+    content: ''; width: 10px; height: 16px; border-radius: 3px; background: var(--on-primary); opacity: .6;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="frame"><img src="poses/wave.webp" alt=""></div>
+  <div>
+    <h1>Stretch Buddy</h1>
+    <p id="status"></p>
+  </div>
+</header>
+
+<section class="list" aria-label="Settings">
+  <div class="item">
+    <span class="icon" aria-hidden="true">self_improvement</span>
+    <div class="label">Stretch reminders<span class="sub">Every 20 minutes</span></div>
+    <button type="button" class="switch" id="stretch" role="switch" aria-checked="false" aria-label="Stretch reminders"><i></i></button>
+  </div>
+  <hr>
+  <div class="item">
+    <span class="icon" aria-hidden="true">record_voice_over</span>
+    <div class="label">Sounds<span class="sub">A small chime when the card appears</span></div>
+    <button type="button" class="switch" id="voice" role="switch" aria-checked="false" aria-label="Sounds"><i></i></button>
+  </div>
+  <hr>
+  <div class="item">
+    <span class="icon" aria-hidden="true">picture_in_picture</span>
+    <div class="label">Where the card appears<span class="sub" id="position-note"></span></div>
+    <div class="screen" id="screen" role="radiogroup" aria-label="Where the card appears">
+      <button type="button" role="radio" aria-checked="false" data-position="top-left" aria-label="Top left"></button>
+      <button type="button" role="radio" aria-checked="false" data-position="top-right" aria-label="Top right"></button>
+      <button type="button" role="radio" aria-checked="false" data-position="middle-left" aria-label="Middle left"></button>
+      <button type="button" role="radio" aria-checked="false" data-position="middle-right" aria-label="Middle right"></button>
+      <button type="button" role="radio" aria-checked="false" data-position="bottom-left" aria-label="Bottom left"></button>
+      <button type="button" role="radio" aria-checked="false" data-position="bottom-right" aria-label="Bottom right"></button>
+    </div>
+  </div>
+  <hr id="calendar-line">
+  <div class="item" id="calendar">
+    <span class="icon" aria-hidden="true">calendar_month</span>
+    <div class="label">Calendar reminders<span class="sub" id="calendar-note"></span><span class="sub" id="calendar-next" hidden></span></div>
+    <button type="button" class="tonal" id="connect">Connect</button>
+    <button type="button" class="text" id="disconnect" hidden>Disconnect</button>
+  </div>
+  <hr>
+  <div class="item">
+    <span class="icon" aria-hidden="true">desktop_windows</span>
+    <div class="label">Start with Windows<span class="sub">Opens quietly in the tray</span></div>
+    <button type="button" class="switch" id="startup" role="switch" aria-checked="false" aria-label="Start with Windows"><i></i></button>
+  </div>
+</section>
+
+<footer>
+  <p id="error" class="error" role="alert"></p>
+  <button type="button" class="filled" id="stretch-now">Stretch now</button>
+  <p>Stretch Buddy lives in the tray, by the clock.</p>
+</footer>
+
+<script>
+const { invoke } = window.__TAURI__.core;
+const $ = (id) => document.getElementById(id);
+const REFRESH_MS = 30000;
+
+function showError(message) {
+  if (!message) return $('error').replaceChildren();
+  const icon = document.createElement('span');
+  icon.className = 'icon';
+  icon.setAttribute('aria-hidden', 'true');
+  icon.textContent = 'error';
+  $('error').replaceChildren(icon, String(message));
+}
+
+function nextEventText(event) {
+  if (!event) return 'Nothing in the next 24 hours';
+  const start = new Date(event.start);
+  const time = start.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+  const day = start.toDateString() === new Date().toDateString() ? '' : 'Tomorrow ';
+  return `Next: ${day}${time} · ${event.title}`;
+}
+
+async function refresh() {
+  try {
+    const s = await invoke('status');
+    $('stretch').setAttribute('aria-checked', String(s.stretch));
+    $('startup').setAttribute('aria-checked', String(s.startup));
+    $('status').textContent = s.stretch ? `Next stretch in ${s.next_min} min` : 'Stretch reminders are paused';
+    const note = $('calendar-note');
+    note.classList.toggle('error', s.calendar_lost);
+    note.textContent = s.email ? `On · ${s.email}`
+      : s.calendar_lost ? 'Connection lost. Connect again.' : '15 min before each event';
+    $('calendar-next').hidden = !s.email;
+    $('calendar-next').textContent = nextEventText(s.next_event);
+    for (const spot of $('screen').children) {
+      const chosen = spot.dataset.position === s.position;
+      spot.setAttribute('aria-checked', String(chosen));
+      if (chosen) $('position-note').textContent = spot.getAttribute('aria-label');
+    }
+    $('calendar').hidden = !s.calendar;
+    $('calendar-line').hidden = !s.calendar;
+    if (s.settings_reset && !$('error').hasChildNodes()) showError('Your settings file was damaged, so Stretch Buddy started fresh.');
+    $('connect').hidden = Boolean(s.email);
+    $('disconnect').hidden = !s.email;
+  } catch (error) {
+    showError(error);
+  }
+}
+
+async function run(command, args) {
+  showError('');
+  try {
+    await invoke(command, args);
+  } catch (error) {
+    showError(error);
+  }
+  await refresh();
+}
+
+const isOn = (id) => $(id).getAttribute('aria-checked') === 'true';
+const showVoice = () => $('voice').setAttribute('aria-checked', String(localStorage.getItem('voice') !== 'off'));
+$('voice').onclick = () => {
+  localStorage.setItem('voice', isOn('voice') ? 'off' : 'on');
+  showVoice();
+};
+showVoice();
+$('stretch').onclick = () => run('set_stretch', { on: !isOn('stretch') });
+$('startup').onclick = () => run('set_startup', { on: !isOn('startup') });
+$('disconnect').onclick = () => run('disconnect_calendar');
+$('stretch-now').onclick = () => run('stretch_now');
+for (const spot of $('screen').children) {
+  spot.onclick = () => run('set_position', { position: spot.dataset.position });
+}
+$('connect').onclick = async () => {
+  $('connect').disabled = true;
+  $('connect').textContent = 'Connecting…';
+  await run('connect_calendar');
+  $('connect').disabled = false;
+  $('connect').textContent = 'Connect';
+};
+
+window.addEventListener('focus', refresh);
+setInterval(refresh, REFRESH_MS);
+refresh();
+</script>
+</body>
+</html>
